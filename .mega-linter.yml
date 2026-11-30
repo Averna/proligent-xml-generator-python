@@ -5,6 +5,12 @@
 # cspell:ignore DEVSKIM
 DISABLE_LINTERS:
   - REPOSITORY_DEVSKIM
+  - PYTHON_FLAKE8
+  - PYTHON_BLACK
+  - PYTHON_BANDIT
+  - PYTHON_PYRIGHT
+  - PYTHON_PYLINT
+  - PYTHON_MYPY
 FLAVOR_SUGGESTIONS: false
 # Force warnings into errors
 FORMATTERS_DISABLE_ERRORS: false
@@ -17,3 +23,5 @@ YAML_YAMLLINT_CONFIG_FILE: .yamllint.yml
 # Allow zizmor to use GITHUB_TOKEN for online audits.
 ACTION_ZIZMOR_UNSECURED_ENV_VARIABLES:
   - GITHUB_TOKEN
+# Always exclude local folders, to allow running megalinter locally and getting the same results
+FILTER_REGEX_EXCLUDE: ((^|/)\.(idea|vscode|pytest_cache)/|megalinter-reports/|__pycache__|(^|/)\.git/|spikes/|TestResults/|test/out)

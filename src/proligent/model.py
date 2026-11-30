@@ -1,32 +1,32 @@
 import datetime
+from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from dataclasses import dataclass, field
 from typing import Any, Iterable, List
 from xml.etree import ElementTree as ET
-from xsdata.formats.dataclass.context import XmlContext
-from xsdata.formats.dataclass.serializers import XmlSerializer
-
 
 from proligent.datawarehouse.datawarehouse import ProligentDatawarehouse
-from proligent.datawarehouse.datawarehouse_process_run import ProcessRunType
-from proligent.datawarehouse.datawarehouse_operation_run import OperationRunType
-from proligent.datawarehouse.datawarehouse_sequence_run import SequenceRunType
-from proligent.datawarehouse.datawarehouse_step_run import StepRunType
 from proligent.datawarehouse.datawarehouse_measure import MeasureType
 from proligent.datawarehouse.datawarehouse_model import (
     CharacteristicType,
     DocumentType,
-    ExecutionStatusKind as _ExecutionStatusKind,
-    MeasureKind as _MeasureKind,
 )
+from proligent.datawarehouse.datawarehouse_model import (
+    ExecutionStatusKind as _ExecutionStatusKind,
+)
+from proligent.datawarehouse.datawarehouse_model import MeasureKind as _MeasureKind
+from proligent.datawarehouse.datawarehouse_operation_run import OperationRunType
+from proligent.datawarehouse.datawarehouse_process_run import ProcessRunType
 from proligent.datawarehouse.datawarehouse_product_unit import ProductUnitType
-from proligent.validators import FileNameValidator
+from proligent.datawarehouse.datawarehouse_sequence_run import SequenceRunType
+from proligent.datawarehouse.datawarehouse_step_run import StepRunType
 
 # DEPRECATED: import these two items from util.py for backward compatibility
 # e.g. from proligent.model import UTIL, Util should be changed
 from proligent.util import UTIL, Util
-
+from proligent.validators import FileNameValidator
+from xsdata.formats.dataclass.context import XmlContext
+from xsdata.formats.dataclass.serializers import XmlSerializer
 
 # Re-export ExecutionStatusKind so callers can import it from this namespace.
 ExecutionStatusKind = _ExecutionStatusKind

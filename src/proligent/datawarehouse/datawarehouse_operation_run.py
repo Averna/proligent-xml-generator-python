@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_failure import FailureReferenceType
 from proligent.datawarehouse.datawarehouse_model import (
     CharacteristicType,
@@ -14,6 +12,7 @@ from proligent.datawarehouse.datawarehouse_sequence_run import (
     SequenceRunReferenceType,
     SequenceRunType,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -23,7 +22,7 @@ class OperationRunType:
     """Defines the operation run, a logical container for the execution of
     sequences and processes.
 
-    Operation runs are globaly unique by their OperationRunId property.
+    Operation runs are globally unique by their OperationRunId property.
 
     :ivar characteristic:
     :ivar document:
@@ -67,7 +66,7 @@ class OperationRunType:
         operation run. This attribute cannot be updated.
     :ivar operation_run_end_time: Defines the end date of the operation
         run.  If 'OperationStatus' is equal to 'NOT_COMPLETED' this
-        value must be ommited. This value must be greater or equal than
+        value must be omitted. This value must be greater or equal than
         OperationRunEndTime. Note that the if the Data Warehouse already
         contains this operation run but it is not already closed, the
         OperationRunEndTime written in the Data Warehouse will be set

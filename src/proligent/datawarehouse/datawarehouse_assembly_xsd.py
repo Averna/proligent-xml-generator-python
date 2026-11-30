@@ -2,12 +2,11 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_component_unit import (
     ComponentUnitReferenceType,
 )
 from proligent.datawarehouse.datawarehouse_model import CustomDataType
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -138,7 +137,7 @@ class AssemblyRuleChildType:
     :ivar component:
     :ivar is_alternative: You usually have a preferred child for an
         assembly.  But even if you have preferences, you may be willing
-        to accept using alternative childs.  For example, you may prefer
+        to accept using alternative children.  For example, you may prefer
         the CPU coming from manufacturer 'X' but if he is running out of
         stock, you may be willing to use the CPU coming from
         manufacturer 'Y'.  In that case, you would have two assembly
@@ -334,7 +333,7 @@ class AssemblyRuleType:
     An assembly rule defines the rules that have to be respected when your products are assembled.
     For example, it can be used to say that at location 'U22' of your product 'X' you want to assemble
     product 'Y' of manufacturer 'Z'.
-    If you support many alternative childs for a given parent/reference designator combination,
+    If you support many alternative children for a given parent/reference designator combination,
     you will need to send multiple 'AssemblyRuleType' to the DIT and use the attribute
     'IsAlternative' of 'AssemblyRuleChildType' to identify your preferred type of child.
     This type is fully updatable including 'IsDeleted' which makes it possible to undelete an
@@ -398,9 +397,9 @@ class AssemblyRuleType:
 
 @dataclass
 class AssemblyTraceType:
-    """An assembly trace is used to track what is being assembled and dissasembled.
+    """An assembly trace is used to track what is being assembled and disassembled.
     In the case where you disassemble or assemble parts in reaction to a test
-    failure, it is possible to link the assembly/dissasembly actions with the
+    failure, it is possible to link the assembly/disassembly actions with the
     failure.
 
     An assembly trace is uniquely identified by:

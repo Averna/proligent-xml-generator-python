@@ -1,5 +1,17 @@
-from proligent.model import ExecutionStatusKind, Limit, Measure, StepRun, SequenceRun, OperationRun, ProductUnit, DataWareHouse, ProcessRun, LimitExpression
 import datetime
+
+from proligent.model import (
+    DataWareHouse,
+    ExecutionStatusKind,
+    Limit,
+    LimitExpression,
+    Measure,
+    OperationRun,
+    ProcessRun,
+    ProductUnit,
+    SequenceRun,
+    StepRun,
+)
 
 if __name__ == '__main__':
     limit = Limit(LimitExpression.LOWERBOUND_LEQ_X_LE_HIGHER_BOUND, lower_bound=10, higher_bound=25)  # 10 <= X <= 25

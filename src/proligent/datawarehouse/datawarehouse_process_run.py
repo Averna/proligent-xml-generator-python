@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_failure import FailureReferenceType
 from proligent.datawarehouse.datawarehouse_model import (
     CustomDataType,
@@ -10,6 +8,7 @@ from proligent.datawarehouse.datawarehouse_model import (
 )
 from proligent.datawarehouse.datawarehouse_operation_cycle import OperationCycleType
 from proligent.datawarehouse.datawarehouse_operation_run import OperationRunType
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -18,7 +17,7 @@ __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 class ProcessRunType:
     """Defines a process run, a logical container for the execution of operations.
 
-    Process runs are globaly unique by their ProcessRunId property.
+    Process runs are globally unique by their ProcessRunId property.
 
     :ivar operation_run:
     :ivar operation_cycle:
@@ -45,7 +44,7 @@ class ProcessRunType:
         run.
     :ivar process_run_end_time: Defines the end date of the process run.
         If 'ProcessRunStatus' is equal to 'NOT_COMPLETED' this value
-        must be ommited. This value must be greater or equal than
+        must be omitted. This value must be greater or equal than
         ProcessRunStartTime. Note that the if the Data Warehouse already
         contains this process run but it is not already closed, the
         ProcessRunEndTime written in the Data Warehouse will be set

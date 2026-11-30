@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_failure import FailureReferenceType
 from proligent.datawarehouse.datawarehouse_model import (
     CharacteristicType,
@@ -10,6 +8,7 @@ from proligent.datawarehouse.datawarehouse_model import (
     ExecutionStatusKind,
     MeasureKind,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -20,7 +19,7 @@ class MeasureType:
     :ivar value: ​Defines the value acquired by the measure. An empty
         value of type STRING will always get stored as NULL, even if the
         empty value is provided. An empty value of any other type is
-        invalid. Measures are globaly unique by their MeasureId
+        invalid. Measures are globally unique by their MeasureId
         property. Measures are not updatable.
     :ivar limit:
     :ivar characteristic: Defines a characteristic, a key/value pair

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime
 from pathlib import Path
+from test.test_mocks import mock_datetime_now, mock_util_timezone
 
 from proligent.model import (
     DataWareHouse,
@@ -15,7 +16,6 @@ from proligent.model import (
     SequenceRun,
     StepRun,
 )
-from test.test_mocks import mock_datetime_now, mock_util_timezone
 
 DEFAULT_FROZEN_TIMESTAMP = datetime.datetime(2024, 1, 1, 12, 0, 0)
 

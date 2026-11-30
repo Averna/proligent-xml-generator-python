@@ -1,12 +1,11 @@
 from dataclasses import dataclass, field
 from typing import Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_model import (
     CustomDataType,
     ExecutionStatusKind,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -17,7 +16,7 @@ class OperationCycleType:
     of a unit within a manufacturing process.
 
     It is used to provide more up-to-date information on WIP. Operation
-    Cycles are globaly unique by their OperationCycleId property.
+    Cycles are globally unique by their OperationCycleId property.
 
     :ivar custom_data:
     :ivar process_full_name: Defines the name of the current process in
@@ -53,7 +52,7 @@ class OperationCycleType:
     :ivar operation_cycle_end_time: Defines the end date of the
         operation cycle, i.e. when the unit was routed out of the
         operation.  If 'OperationCycleStatus' is equal to
-        'NOT_COMPLETED' this value must be ommited. This value must be
+        'NOT_COMPLETED' this value must be omitted. This value must be
         greater or equal than OperationCycleEndTime. Note that the if
         the Data Warehouse already contains this operation cycle but it
         is not already closed, the OperationCycleEndTime written in the

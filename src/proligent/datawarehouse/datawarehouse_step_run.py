@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_failure import FailureReferenceType
 from proligent.datawarehouse.datawarehouse_measure import MeasureType
 from proligent.datawarehouse.datawarehouse_model import (
@@ -11,6 +9,7 @@ from proligent.datawarehouse.datawarehouse_model import (
     DocumentType,
     ExecutionStatusKind,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -36,7 +35,7 @@ class StepRunType:
         started.
     :ivar end_date: Defines the actual date where the step run ended.
         If 'StepExecutionStatus' is equal to 'NOT_COMPLETED' this value
-        must be ommited.  StepRunId must have been provided to allow
+        must be omitted.  StepRunId must have been provided to allow
         step run updates through DIT increment.
     """
 

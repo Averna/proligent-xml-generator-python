@@ -30,7 +30,7 @@ class ExecutionStatusKind(Enum):
     :cvar FAIL: The execution completed and failures were detected.
     :cvar NOT_COMPLETED: The execution is not completed.  It is still in
         progress.  In that situation, the end time of the execution must
-        be ommited.
+        be omitted.
     :cvar ABORTED: The execution was aborted.
     """
 
@@ -312,7 +312,7 @@ class UserCommentType:
 
 @dataclass
 class CustomerType:
-    """Represents customer's informations.
+    """Represents customer information.
 
     A customer is uniquely identified by its CustomerId.
     """

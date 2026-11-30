@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_failure import FailureReferenceType
 from proligent.datawarehouse.datawarehouse_model import (
     CharacteristicType,
@@ -11,6 +9,7 @@ from proligent.datawarehouse.datawarehouse_model import (
     ExecutionStatusKind,
 )
 from proligent.datawarehouse.datawarehouse_step_run import StepRunType
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -51,7 +50,7 @@ class SequenceRunReferenceType:
 class SequenceRunType:
     """A sequence run is a time-bound logical container for a set of step runs.
 
-    Sequence runs are globaly unique by their SequenceRunId property.
+    Sequence runs are globally unique by their SequenceRunId property.
     SequenceRunType defines a sequence run when it is executed in the
     context of a process and an operation.
 
@@ -67,7 +66,7 @@ class SequenceRunType:
         started.
     :ivar end_date: Defines the actual date where the sequence run
         ended. If 'SequenceExecutionStatus' is equal to 'NOT_COMPLETED'
-        this value must be ommited. SequenceRunId must have been
+        this value must be omitted. SequenceRunId must have been
         provided to allow sequence run updates through DIT increment.
         This value must be greater or equal than StartDate. Note that
         the if the Data Warehouse already contains this sequence run but
@@ -80,7 +79,7 @@ class SequenceRunType:
     :ivar sequence_run_id: Defines a Sequence Run identifier, used to
         update sequence runs when results are generated partially, i.e.
         without an end date. If this ID is not specified, the current
-        run is considered as anonymous and will not be updateable once
+        run is considered as anonymous and will not be updatable once
         inserted in the proligent.datawarehouse. This ID must be unique across
         operation runs.
     :ivar sequence_full_name: Defines the full name of the sequence
@@ -218,7 +217,7 @@ class StandaloneSequenceRunType(SequenceRunType):
     """A stand alone sequence run is a time-bound logical container for a set of
     step runs.
 
-    Stand alone sequence runs are globaly unique by their SequenceRunId
+    Stand-alone sequence runs are globally unique by their SequenceRunId
     property. StandaloneSequenceRunType defines a sequence run when the
     process and an operation context cannot be provided. The process and
     operation context can be set by having a OperationRunId in the
@@ -235,7 +234,7 @@ class StandaloneSequenceRunType(SequenceRunType):
     :ivar product_full_name: Defines the name the product for the
         current sequence run. This attribute cannot be updated.
     :ivar operation_run_id: Defines the process and operation context.
-        The refered OperationRun can be imported before or after this
+        The referred OperationRun can be imported before or after this
         result. The reference is optional. A SequenceRun can exists
         without a process and operation context The process and
         operation context can also be provided when importing the

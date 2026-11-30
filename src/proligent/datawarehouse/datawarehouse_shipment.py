@@ -1,12 +1,11 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_model import (
     CharacteristicType,
     CustomDataType,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -21,7 +20,7 @@ class ShipmentType:
 
     :ivar characteristic:
     :ivar custom_data:
-    :ivar customer_id: Reference to the informations on the customer for
+    :ivar customer_id: Reference to the information on the customer for
         which the RMA was issued. The full customer's details must be
         provided in a separate xml entity (Customer...)
     :ivar sales_order_number: The sales order number that this shipment

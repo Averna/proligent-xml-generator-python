@@ -1,7 +1,7 @@
 """Ensure the `src` directory is available on sys.path for package imports."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent
 src_dir = repo_root / "src"

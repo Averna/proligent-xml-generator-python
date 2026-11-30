@@ -60,9 +60,9 @@ class CubeCharacteristicsMappingType:
 
     The available number is determined prior to installation. It can be
     looked up in the T_APPLICATION_CHARACTERISTIC_CONFIG table. For each
-    CharacteristicKind a enumeration of specified Characteristic name
-    can be provide to include them in the OLAP database as dimension
-    making the slicable and diceable.
+    CharacteristicKind an enumeration of specified characteristic names
+    can be provided to include them in the OLAP database as dimensions
+    for slicing and dicing.
 
     :ivar mapped_characteristics: Defines a characteristic name to Map
         and make accessible in the CUBE filters database.

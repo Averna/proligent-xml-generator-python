@@ -2,6 +2,7 @@ import unittest
 
 from proligent.model import Util
 
+
 class UtilDeterministicGuidTests(unittest.TestCase):
     def test_get_deterministic_guid_is_stable_for_same_input(self) -> None:
         first = Util.get_deterministic_guid("ABC-123")

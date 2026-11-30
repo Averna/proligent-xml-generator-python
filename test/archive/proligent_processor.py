@@ -1,20 +1,22 @@
+import datetime
+import uuid
+from enum import Enum
+
+import pytz
 from datawarehouse.datawarehouse import ProligentDatawarehouse
-from datawarehouse.datawarehouse_process_run import ProcessRunType
-from datawarehouse.datawarehouse_operation_run import OperationRunType
-from datawarehouse.datawarehouse_sequence_run import SequenceRunType
-from datawarehouse.datawarehouse_step_run import StepRunType
 from datawarehouse.datawarehouse_measure import MeasureType
 from datawarehouse.datawarehouse_model import (
     ExecutionStatusKind,
     MeasureKind,
 )
+from datawarehouse.datawarehouse_operation_run import OperationRunType
+from datawarehouse.datawarehouse_process_run import ProcessRunType
 from datawarehouse.datawarehouse_product_unit import ProductUnitType
-import datetime
-import pytz
-import uuid
+from datawarehouse.datawarehouse_sequence_run import SequenceRunType
+from datawarehouse.datawarehouse_step_run import StepRunType
+
 from xsdata.formats.dataclass.context import XmlContext
 from xsdata.formats.dataclass.serializers import XmlSerializer
-from enum import Enum
 
 
 class ProligentProcessor:

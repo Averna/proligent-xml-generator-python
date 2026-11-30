@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_application_config_xsd import (
     ApplicationConfigType,
 )
@@ -30,6 +28,7 @@ from proligent.datawarehouse.datawarehouse_shipment import ShipmentType
 from proligent.datawarehouse.datawarehouse_tracked_component_unit_xsd import (
     TrackedComponentUnitType,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -67,7 +66,7 @@ class ProligentDatawarehouse:
         For example, if the file contains information about a product
         unit, a good value for the fingerprint would be the product unit
         serial number followed by the generation date of the XSD. If the
-        attribute is ommited, the DIT will generate a random
+        attribute is omitted, the DIT will generate a random
         fingerprint.  The result is that it will now be possible to
         inject the same file more than once.
     :ivar integration_meta_data: The information contained in this

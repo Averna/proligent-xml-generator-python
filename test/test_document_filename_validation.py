@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from test.test_mocks import mock_uuid_sequence
+
 import pytest
 
 from proligent.model import Document
-from test.test_mocks import mock_uuid_sequence
 
 
 def test_document_build_with_explicit_identifier() -> None:

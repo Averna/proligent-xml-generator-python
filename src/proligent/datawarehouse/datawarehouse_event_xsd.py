@@ -1,28 +1,27 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_model import CustomDataType
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
 
 @dataclass
 class EventContext:
-    """Defines the context in which an event occured.
+    """Defines the context in which an event occurred.
 
     This fact cannot be updated.
 
     :ivar custom_data:
-    :ivar time: The timestamp at which the event occured
+    :ivar time: The timestamp at which the event occurred
     :ivar station_full_name: Full name of the station where the event
-        occured. If a hierarchy exists, the full name must contain the
+        occurred. If a hierarchy exists, the full name must contain the
         fully qualified name, each level being separated by a forward
         slash ("/").
     :ivar user: Defines the user that generated the event.
     :ivar host_name: Defines the host name (computer name) where the
-        event occured.
+        event occurred.
     :ivar application: Defines the application that generated the event.
     """
 
@@ -418,17 +417,17 @@ class EventTarget:
 @dataclass
 class EventType:
     """
-    Defines an occurence of an event.
+    Defines an occurrence of an event.
 
     :ivar context: Defines the contextual information about the event.
-    :ivar target: Defines the target (businness entity) of the event.
+    :ivar target: Defines the target (business entity) of the event.
     :ivar detail:
     :ivar custom_data:
     :ivar event_id: Defines a globally unique identifier for the event.
         Any other events with the same EventId will be rejected.
     :ivar action: Defines the action applied to the target.
     :ivar comment: Defines the comment entered by the user when the
-        event occured.
+        event occurred.
     """
 
     context: Optional[EventContext] = field(

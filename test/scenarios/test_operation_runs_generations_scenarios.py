@@ -2,24 +2,24 @@ from __future__ import annotations
 
 import unittest
 from pathlib import Path
-
-from proligent.xml_validate import validate_xml
 from test.scenarios.generate_complex_oprun import generate_complex_oprun
 from test.scenarios.generate_partial_operation_run import (
     generate_partial_operation_run,
 )
 from test.scenarios.generate_readme_example1 import generate_readme_example1
 from test.scenarios.generate_readme_example2 import generate_readme_example2
-from test.scenarios.generate_simple_oprun_reverse_order import (
-    generate_simple_oprun_reverse_order,
-)
 from test.scenarios.generate_simple_oprun_normal_order import (
     generate_simple_oprun_normal_order,
+)
+from test.scenarios.generate_simple_oprun_reverse_order import (
+    generate_simple_oprun_reverse_order,
 )
 from test.scenarios.generate_simple_oprun_shared_process_id import (
     generate_simple_oprun_shared_process_id,
 )
 from test.xml_scenario_runner import run_xml_scenario
+
+from proligent.xml_validate import validate_xml
 
 
 class OperationRunsGenerationsScenarios(unittest.TestCase):

@@ -5,10 +5,10 @@ The script renders documentation for selected public modules using Python's
 standard ``pydoc`` generator and writes the output to ``build/help``.
 """
 
-from importlib import import_module
-from pathlib import Path
 import pydoc
 import sys
+from importlib import import_module
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "build" / "help"

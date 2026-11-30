@@ -1,8 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Optional
 
-from xsdata.models.datatype import XmlDateTime
-
 from proligent.datawarehouse.datawarehouse_component_unit import (
     ComponentUnitReferenceType,
 )
@@ -12,6 +10,7 @@ from proligent.datawarehouse.datawarehouse_model import (
     DocumentType,
     UserCommentType,
 )
+from xsdata.models.datatype import XmlDateTime
 
 __NAMESPACE__ = "http://www.averna.com/products/proligent/analytics/DIT/6.85"
 
@@ -25,9 +24,9 @@ class FailureReferenceType:
     that was testing it and the station where the failure was found.  It
     is not possible to specify a more detailed failure context on the
     failure itself. If you need more context on the failure (ex:
-    sequence, step, mesure, etc), you can attach this information to the
+    sequence, step, measure, etc.), you can attach this information to the
     failure by adding a 'FailureReferenceType' to the execution element
-    that detected the failure. For example, if the failure was deteced
+    that detected the failure. For example, if the failure was detected
     on a sequence, then add a 'FailureReferenceType' on the sequence.
     Note that this information is not required for a failure to be
     valid.  But if provided, it can't be updated. If an XML tries to

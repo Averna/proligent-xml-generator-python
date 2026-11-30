@@ -1,5 +1,6 @@
-from proligent_processor import ProligentProcessor
 import datetime
+
+from proligent_processor import ProligentProcessor
 
 # Create the data warehouse
 data_warehouse = ProligentProcessor()
