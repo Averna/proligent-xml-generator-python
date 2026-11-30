@@ -1,0 +1,5 @@
+# TODO: remove once actionlint knows about ubuntu-26.04 (currently missing in v1.7.12).
+# These are GitHub-hosted runner labels, listed here only to silence the "unknown label" error.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
