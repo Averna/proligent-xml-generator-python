@@ -9,6 +9,18 @@ from xsdata.formats.dataclass.serializers import XmlSerializer
 
 
 from proligent.datawarehouse.datawarehouse import ProligentDatawarehouse
+from proligent.datawarehouse.datawarehouse_assembly_xsd import (
+    AssemblyActionKind as _AssemblyActionKind,
+    AssemblyContextType,
+    AssemblyTraceParentType,
+    AssemblyTraceType,
+    OperationRunAssemblyContextType,
+    SequenceRunAssemblyContextType,
+)
+from proligent.datawarehouse.datawarehouse_component_unit import (
+    ComponentUnitIdentifierType,
+    ComponentUnitReferenceType,
+)
 from proligent.datawarehouse.datawarehouse_process_run import ProcessRunType
 from proligent.datawarehouse.datawarehouse_operation_run import OperationRunType
 from proligent.datawarehouse.datawarehouse_sequence_run import SequenceRunType
@@ -19,6 +31,7 @@ from proligent.datawarehouse.datawarehouse_model import (
     DocumentType,
     ExecutionStatusKind as _ExecutionStatusKind,
     MeasureKind as _MeasureKind,
+    ProductUnitUniqueIdentifierType,
 )
 from proligent.datawarehouse.datawarehouse_product_unit import ProductUnitType
 from proligent.validators import FileNameValidator
@@ -31,6 +44,7 @@ from proligent.util import UTIL, Util
 # Re-export ExecutionStatusKind so callers can import it from this namespace.
 ExecutionStatusKind = _ExecutionStatusKind
 MeasureKind = _MeasureKind
+AssemblyActionKind = _AssemblyActionKind
 
 _RESERVED_CHARACTERISTIC_PREFIX = "Proligent."
 _RESERVED_CHARACTERISTIC_ERROR = (
@@ -809,24 +823,187 @@ class ProductUnit(Buildable):
     AddDocument = add_document
 
 
+class AssemblyTraceContextKind(Enum):
+    """Kind of run referenced by an ``AssemblyTraceContext``."""
+    OPERATION_RUN = "OperationRun"
+    SEQUENCE_RUN = "SequenceRun"
+
+
+@dataclass
+class AssemblyTraceContext:
+    """
+    Execution context of an assembly trace: the ID of the operation run or
+    sequence run in which the action was performed. The run is only
+    referenced; it is not built or exported by the trace.
+
+    An ``OperationRun`` or ``SequenceRun`` object can also be given directly
+    as the ``context`` of an ``AssemblyTrace``.
+    """
+    id: str
+    """GUID of the referenced run."""
+
+    kind: AssemblyTraceContextKind
+    """Whether ``id`` is an operation run or a sequence run."""
+
+    def build(self) -> AssemblyContextType:
+        """Build the context into the XML-ready ``AssemblyContextType``."""
+        if self.kind == AssemblyTraceContextKind.OPERATION_RUN:
+            return AssemblyContextType(operation_run=OperationRunAssemblyContextType(id=self.id))
+        return AssemblyContextType(sequence_run=SequenceRunAssemblyContextType(id=self.id))
+
+
+@dataclass
+class ComponentUnit(Buildable):
+    """
+    Component manufactured by a supplier, mapped to the
+    ``ComponentUnitIdentifier`` described in ``Datawarehouse.ComponentUnit.xsd``.
+    Use it as the child of an ``AssemblyTrace``; internally manufactured
+    subassemblies are ``ProductUnit`` objects instead.
+    """
+    manufacturer: str
+    """Original manufacturer of the component (full name)."""
+
+    manufacturer_part_number: str
+    """Part number defined by the supplier."""
+
+    component_full_name: str
+    """Component full name in your process (or the part number if none exists)."""
+
+    manufacturer_lot: str = field(default='')
+    """Optional lot number defined by the supplier."""
+
+    manufacturer_serial_number: str = field(default='')
+    """Optional serial number defined by the supplier."""
+
+    def build(self) -> ComponentUnitIdentifierType:
+        """Build the component into ``ComponentUnitIdentifierType``."""
+        component = ComponentUnitIdentifierType(
+            manufacturer=self.manufacturer,
+            manufacturer_part_number=self.manufacturer_part_number,
+            component_full_name=self.component_full_name,
+        )
+        if self.manufacturer_lot != '':
+            component.manufacturer_lot = self.manufacturer_lot
+        if self.manufacturer_serial_number != '':
+            component.manufacturer_serial_number = self.manufacturer_serial_number
+        return component
+
+
+@dataclass
+class AssemblyTrace(Buildable):
+    """
+    Assembly, disassembly, or "set current" event, mapped to a top-level
+    ``AssemblyTrace``.
+
+    In Proligent a trace is an immutable fact, identified by the parent
+    (including the reference designator), the child, the action, and the
+    action time. It cannot be updated or deleted. Adding a trace to a warehouse
+    does not create product records for the parent or child.
+    """
+    parent: ProductUnit
+    """Parent product unit that contains the child."""
+
+    child: ProductUnit | ComponentUnit
+    """Child that was assembled: a ``ProductUnit`` or a supplier ``ComponentUnit``."""
+
+    action: AssemblyActionKind
+    """``ASSEMBLE``, ``DISASSEMBLE`` or ``SET_CURRENT``."""
+
+    action_time: datetime.datetime
+    """
+    Time of the action; there is no default. For ``SET_CURRENT`` it is when the
+    existing assembly was observed and entered in the system, not necessarily
+    when it was physically assembled.
+    """
+
+    reference_designator: str = field(default='')
+    """Optional location/instance name of the child on the parent."""
+
+    context: AssemblyTraceContext | OperationRun | SequenceRun | None = field(default=None)
+    """Optional context: an ``AssemblyTraceContext``, or an operation/sequence run object."""
+
+    failure_id: str = field(default='')
+    """Optional GUID of the failure that motivated the action."""
+
+    station_full_name: str = field(default='')
+    """Optional full name of the station where the action was performed."""
+
+    operator: str = field(default='')
+    """Optional operator who performed the action."""
+
+    child_component_count: int = field(default=1)
+    """Number of identical child components; defaults to 1."""
+
+    def _context(self) -> AssemblyTraceContext | None:
+        if isinstance(self.context, OperationRun):
+            return AssemblyTraceContext(self.context.id, AssemblyTraceContextKind.OPERATION_RUN)
+        if isinstance(self.context, SequenceRun):
+            return AssemblyTraceContext(self.context.id, AssemblyTraceContextKind.SEQUENCE_RUN)
+        return self.context
+
+    def build(self) -> AssemblyTraceType:
+        """Build the trace into the XML-ready ``AssemblyTraceType``."""
+        parent = AssemblyTraceParentType(
+            product_full_name=self.parent.product_full_name,
+            product_unit_identifier=self.parent.product_unit_identifier,
+        )
+        if self.reference_designator != '':
+            parent.reference_designator = self.reference_designator
+
+        if isinstance(self.child, ComponentUnit):
+            child = ComponentUnitReferenceType(component_unit_identifier=self.child.build())
+        else:
+            child = ComponentUnitReferenceType(
+                product_unit_unique_identifier=ProductUnitUniqueIdentifierType(
+                    product_full_name=self.child.product_full_name,
+                    product_unit_identifier=self.child.product_unit_identifier,
+                )
+            )
+
+        trace = AssemblyTraceType(
+            parent=parent,
+            child=child,
+            action=self.action,
+            action_time=UTIL.format_datetime(self.action_time),
+            child_component_count=self.child_component_count,
+        )
+        context = self._context()
+        if context is not None:
+            trace.assembly_context = context.build()
+        if self.failure_id != '':
+            trace.failure_id = self.failure_id
+        if self.station_full_name != '':
+            trace.station_full_name = self.station_full_name
+        if self.operator != '':
+            trace.operator = self.operator
+        return trace
+
+
+
 @dataclass
 class DataWareHouse(Buildable):
     """
-    Container for the full Datawarehouse payload, including the top process run
-    and optional product unit details. Field docstrings describe constructor
+    Container for the full Datawarehouse payload, including the top process run,
+    product units, and assembly traces. Field docstrings describe constructor
     parameters.
     """
     top_process: ProcessRun | None = field(default=None)
     """Primary ``ProcessRun`` serialized to ``TopProcessRun``."""
 
     product_unit: ProductUnit | None = field(default=None)
-    """Optional ``ProductUnit`` serialized to ``ProductUnit``."""
+    """Optional primary ``ProductUnit`` serialized to ``ProductUnit`` (exported first)."""
 
     generation_time: datetime.datetime = field(default_factory=datetime.datetime.now)
     """Timestamp emitted as ``GenerationTime`` for ordering/conflict resolution."""
 
     source_fingerprint: str = field(default_factory=UTIL.uuid)
     """Identifier stored in ``DataSourceFingerprint`` to prevent replays."""
+
+    additional_product_units: List[ProductUnit] = field(default_factory=list)
+    """Extra ``ProductUnit`` records, exported after the primary one in insertion order."""
+
+    assembly_traces: List[AssemblyTrace] = field(default_factory=list)
+    """Assembly traces serialized as top-level ``AssemblyTrace`` elements."""
 
     def build(self) -> ProligentDatawarehouse:
         """
@@ -837,8 +1014,11 @@ class DataWareHouse(Buildable):
                                            data_source_fingerprint=self.source_fingerprint)
         if self.top_process is not None:
             warehouse.top_process_run = [self.top_process.build()]
-        if self.product_unit is not None:
-            warehouse.product_unit = [self.product_unit.build()]
+        products = ([self.product_unit] if self.product_unit is not None else []) + self.additional_product_units
+        if products:
+            warehouse.product_unit = [product.build() for product in products]
+        if self.assembly_traces:
+            warehouse.assembly_trace = [trace.build() for trace in self.assembly_traces]
         return warehouse
 
     def set_process_run(self, process_run: ProcessRun) -> ProcessRun:
@@ -851,5 +1031,20 @@ class DataWareHouse(Buildable):
         self.product_unit = product_unit
         return product_unit
 
+    def add_product_unit(self, product_unit: ProductUnit) -> ProductUnit:
+        """
+        Append an additional ``ProductUnit`` record without replacing the
+        primary product set by ``product_unit``/``set_product_unit``.
+        """
+        self.additional_product_units.append(product_unit)
+        return product_unit
+
+    def add_assembly_trace(self, assembly_trace: "AssemblyTrace") -> "AssemblyTrace":
+        """Append an ``AssemblyTrace``; no product records are created for it."""
+        self.assembly_traces.append(assembly_trace)
+        return assembly_trace
+
     SetProcessRun = set_process_run
     SetProductUnit = set_product_unit
+    AddProductUnit = add_product_unit
+    AddAssemblyTrace = add_assembly_trace

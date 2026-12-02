@@ -280,6 +280,73 @@ same process run, which is critical for accurate reporting in Proligent.
 If you need a fixed ID regardless of field values, you can optionally set the
 `id` parameter directly when constructing the `ProcessRun`.
 
+### Assembly Traces (Genealogy)
+
+Assembly and disassembly events are exported as top-level `AssemblyTrace`
+facts. Use `AssemblyTrace` with `DataWareHouse.add_assembly_trace()`.
+
+```python
+import datetime
+from proligent.model import (
+    AssemblyActionKind,
+    AssemblyTrace,
+    AssemblyTraceContext,
+    AssemblyTraceContextKind,
+    ComponentUnit,
+    DataWareHouse,
+    ProductUnit,
+)
+
+parent = ProductUnit("SN-PARENT", "Product/Parent")
+child = ProductUnit("SN-CHILD", "Product/Child")
+
+warehouse = DataWareHouse(product_unit=parent)  # primary product, exported first
+warehouse.add_product_unit(child)               # additional products, in insertion order
+
+# Product-unit child (internally manufactured subassembly)
+warehouse.add_assembly_trace(AssemblyTrace(
+    parent,
+    child,
+    AssemblyActionKind.ASSEMBLE,
+    action_time=datetime.datetime(2025, 3, 4, 5, 6, 7),
+    reference_designator="U1",
+    context=AssemblyTraceContext("11111111-2222-3333-4444-555555555555",
+                                 AssemblyTraceContextKind.OPERATION_RUN),
+    station_full_name="Root/Station",
+    operator="Jane",
+))
+
+# Supplier component child; an OperationRun or SequenceRun object can be the context
+warehouse.add_assembly_trace(AssemblyTrace(
+    parent,
+    ComponentUnit("Acme", "PN-1", "Parts/Capacitor",
+                  manufacturer_lot="LOT42", manufacturer_serial_number="S123"),
+    AssemblyActionKind.DISASSEMBLE,
+    action_time=datetime.datetime(2025, 3, 5, 9, 0, 0),
+    context=operation_run,
+    child_component_count=2,
+))
+warehouse.save_xml()
+```
+
+Notes:
+
+- A trace is an immutable fact in Proligent. It is identified by the parent
+  (including the reference designator), the child, the action, and the action
+  time, and cannot be updated or deleted.
+- Supported actions are `ASSEMBLE`, `DISASSEMBLE`, and `SET_CURRENT`.
+  `SET_CURRENT` records when an existing assembly was observed and entered in
+  the system, not necessarily when it was physically assembled.
+- The child is a `ProductUnit` or a supplier `ComponentUnit`.
+- The optional context references an operation run or a sequence run. The run
+  is not built or exported automatically.
+- Adding a trace does not create product records. Export parents and children
+  with `product_unit`/`add_product_unit()` if they are not already known.
+- The library does not validate values. Use `proligent.xml_validate` on the
+  generated file to check it against the XSD.
+- Assembly rules, tracked components, and custom data are not supported.
+
+
 ### File Names
 
 The XML files must have the prefix "Proligent_".
