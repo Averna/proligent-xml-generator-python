@@ -16,7 +16,7 @@ permissions:
 
 env:
   # renovate: datasource=python-version depName=python
-  LATEST_PYTHON: "3.13"
+  LATEST_PYTHON: "3.15"
 
 jobs:
   check-python-versions:
