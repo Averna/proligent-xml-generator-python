@@ -6,7 +6,8 @@ packages from another project.
 
 ## Prerequisites
 
-- Use Python 3.11 thru 3.13.
+<!-- renovate: datasource=python-version depName=python -->
+- Use the latest tested Python version, 3.13 (3.10 or later is supported).
 - Create and activate a virtual environment.
 - Install the project dependencies:
 
