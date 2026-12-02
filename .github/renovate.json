@@ -1,10 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Latest Python version, marked with a 'renovate: datasource=... depName=...' annotation on the line before",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/",
+        "/^docs/.+\\.md$/"
+      ],
+      "matchStrings": [
+        "renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)[^\\n]*\\n[^\\n]*?(?<currentValue>\\d+\\.\\d+)"
+      ]
+    }
+  ],
   "packageRules": [
     {
-      "matchPackageNames": ["python"],
-      "allowedVersions": "<3.14"
+      "description": "Python is handled only by the custom manager so that one grouped PR is created",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["python"],
+      "groupName": "python version"
     }
   ]
 }
