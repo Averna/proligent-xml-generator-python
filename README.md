@@ -20,7 +20,9 @@ ensuring consistent data formatting. These files are used to import data into
 > **Tip:** Refer to the [Proligent™ Manufacturing Information Model][model] to
 > learn how to structure and map your data in Proligent™.
 
-[model]: https://github.com/Averna/proligent-xml-generator-python/blob/main/docs/user/manufacturing-information-model.md (requires GitHub access).
+<!-- markdownlint-disable MD013 -->
+[model]: https://github.com/Averna/proligent-xml-generator-python/blob/main/docs/user/manufacturing-information-model.md "Requires GitHub access"
+<!-- markdownlint-enable MD013 -->
 
 Proligent™ software are designed for Operations Managers, Quality Engineers,
 Manufacturing Engineers and Test Engineers. This easy-to-use software solution
@@ -345,7 +347,6 @@ Notes:
 - The library does not validate values. Use `proligent.xml_validate` on the
   generated file to check it against the XSD.
 - Assembly rules, tracked components, and custom data are not supported.
-
 
 ### File Names
 
