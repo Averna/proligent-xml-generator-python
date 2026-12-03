@@ -20,7 +20,7 @@ ensuring consistent data formatting. These files are used to import data into
 > **Tip:** Refer to the [Proligent™ Manufacturing Information Model][model] to
 > learn how to structure and map your data in Proligent™.
 
-[model]: https://github.com/Averna/proligent-xml-generator-python/blob/main/docs/user/manufacturing-information-model.md
+[model]: https://github.com/Averna/proligent-xml-generator-python/blob/main/docs/user/manufacturing-information-model.md (requires GitHub access).
 
 Proligent™ software are designed for Operations Managers, Quality Engineers,
 Manufacturing Engineers and Test Engineers. This easy-to-use software solution
