@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Proligent.Datawarehouse xmlns="http://www.averna.com/products/proligent/analytics/DIT/6.85" GenerationTime="2025-04-01T09:00:00-04:00" DataSourceFingerprint="00000000-0000-0000-0000-000000000001">
+  <TopProcessRun ProcessRunId="07b34cd8-7b87-485a-b9f4-e1382bc92eda" ProcessFullName="XmlGenerator/Process/assembly_trace" ProcessVersion="1.0" ProductUnitIdentifier="PU-ASM-001" ProductFullName="XmlGenerator/Product/assembly_trace" ProcessRunStatus="PASS" ProcessRunStartTime="2025-04-01T08:00:00-04:00" ProcessRunEndTime="2025-04-01T08:12:00-04:00" ProcessMode="PROD">
+    <OperationRun OperationRunId="00000000-0000-0000-0000-000000000002" ProcessFullName="XmlGenerator/Process/assembly_trace" OperationName="Operation/AssemblyTrace" StationFullName="XmlGenerator/Station/assembly_trace" User="scenario.operator" OperationStatus="PASS" OperationRunStartTime="2025-04-01T08:00:00-04:00" OperationRunEndTime="2025-04-01T08:11:00-04:00">
+      <SequenceRun StartDate="2025-04-01T08:01:00-04:00" EndDate="2025-04-01T08:10:00-04:00" SequenceExecutionStatus="PASS" SequenceRunId="00000000-0000-0000-0000-000000000003" SequenceFullName="Sequence/AssemblyTrace" StationFullName="XmlGenerator/Station/assembly_trace" />
+    </OperationRun>
+  </TopProcessRun>
+  <ProductUnit ProductUnitIdentifier="PU-ASM-001" ProductFullName="XmlGenerator/Product/assembly_trace" />
+  <ProductUnit ProductUnitIdentifier="PU-SUB-001" ProductFullName="XmlGenerator/Product/assembly_trace/subassembly" />
+  <AssemblyTrace Action="ASSEMBLE" ActionTime="2025-04-01T08:02:00-04:00" StationFullName="XmlGenerator/Station/assembly_trace" Operator="scenario.operator" ChildComponentCount="1">
+    <Parent ProductFullName="XmlGenerator/Product/assembly_trace" ProductUnitIdentifier="PU-ASM-001" ReferenceDesignator="U1" />
+    <Child>
+      <ProductUnitUniqueIdentifier ProductFullName="XmlGenerator/Product/assembly_trace/subassembly" ProductUnitIdentifier="PU-SUB-001" />
+    </Child>
+    <AssemblyContext>
+      <OperationRun Id="00000000-0000-0000-0000-000000000002" />
+    </AssemblyContext>
+  </AssemblyTrace>
+  <AssemblyTrace Action="SET_CURRENT" ActionTime="2025-04-01T08:03:00-04:00" StationFullName="XmlGenerator/Station/assembly_trace" Operator="scenario.operator" ChildComponentCount="1">
+    <Parent ProductFullName="XmlGenerator/Product/assembly_trace" ProductUnitIdentifier="PU-ASM-001" ReferenceDesignator="C1" />
+    <Child>
+      <ComponentUnitIdentifier Manufacturer="Acme Components" ManufacturerPartNumber="CAP-100" ManufacturerLot="LOT-42" ManufacturerSerialNumber="CAP-0007" ComponentFullName="Parts/Capacitor" />
+    </Child>
+    <AssemblyContext>
+      <SequenceRun Id="00000000-0000-0000-0000-000000000003" />
+    </AssemblyContext>
+  </AssemblyTrace>
+  <AssemblyTrace Action="DISASSEMBLE" ActionTime="2025-04-01T08:04:00-04:00" FailureId="11111111-2222-3333-4444-555555555555" StationFullName="XmlGenerator/Station/assembly_trace" Operator="scenario.operator" ChildComponentCount="1">
+    <Parent ProductFullName="XmlGenerator/Product/assembly_trace" ProductUnitIdentifier="PU-ASM-001" ReferenceDesignator="C1" />
+    <Child>
+      <ComponentUnitIdentifier Manufacturer="Acme Components" ManufacturerPartNumber="CAP-100" ManufacturerLot="LOT-42" ManufacturerSerialNumber="CAP-0007" ComponentFullName="Parts/Capacitor" />
+    </Child>
+    <AssemblyContext>
+      <SequenceRun Id="00000000-0000-0000-0000-000000000003" />
+    </AssemblyContext>
+  </AssemblyTrace>
+</Proligent.Datawarehouse>
