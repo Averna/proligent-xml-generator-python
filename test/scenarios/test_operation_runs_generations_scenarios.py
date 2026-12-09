@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from proligent.xml_validate import validate_xml
+from test.scenarios.generate_assembly_trace import generate_assembly_trace
 from test.scenarios.generate_complex_oprun import generate_complex_oprun
 from test.scenarios.generate_partial_operation_run import (
     generate_partial_operation_run,
@@ -23,6 +24,17 @@ from test.xml_scenario_runner import run_xml_scenario
 
 
 class OperationRunsGenerationsScenarios(unittest.TestCase):
+    def test_assembly_trace(self) -> None:
+        def validator(path: Path) -> None:
+            validate_xml(path)
+
+        run_xml_scenario(
+            test_name="assembly_trace",
+            generator=generate_assembly_trace,
+            expected_filename="Proligent_assembly_trace.xml",
+            validator=validator,
+        )
+
     def test_readme_example1(self) -> None:
         def validator(path: Path) -> None:
             validate_xml(path)

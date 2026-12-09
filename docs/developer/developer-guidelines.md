@@ -1,7 +1,9 @@
 # Developer Guidelines
 
 Clone this repository locally:
-[Instructions](https://github.com/averna-reuse/.github-private/blob/main/profile/getting-started/repo-cloning.md).
+<!-- markdownlint-disable MD013 -->
+[Instructions](https://github.com/averna-reuse/.github-private/blob/main/profile/getting-started/repo-cloning.md) (requires GitHub access).
+<!-- markdownlint-enable MD013 -->
 
 It is recommended to create a virtual environment. If you have the project open
 in Visual Studio Code, this can be done easily by opening the command palette
